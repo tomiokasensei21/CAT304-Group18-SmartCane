@@ -8,6 +8,8 @@ namespace IRSensor {
 
     void begin();
 
+    void reset();
+
     bool isDetected();
 
 }
