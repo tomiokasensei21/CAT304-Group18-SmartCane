@@ -23,29 +23,48 @@ void begin() {
 
     pinMode(SmartCane::IR_PIN, INPUT);
 
+    reset();
 }
 
 
 // ============================================================
-// READ FC-51 SENSOR WITH DEBOUNCE
+// RESET IR SENSOR STATE
+// ============================================================
+
+void reset() {
+
+    initialized = false;
+
+    lastRawState = false;
+    stableState = false;
+
+    lastChangeTime = 0;
+}
+
+
+// ============================================================
+// READ FC-51 WITH 50 ms TEMPORAL DEBOUNCE
+//
 // LOW  = Object detected
 // HIGH = No object detected
 // ============================================================
 
 bool isDetected() {
 
-    // Read digital output
     bool rawDetection =
         (digitalRead(SmartCane::IR_PIN) == LOW);
 
     unsigned long currentTime = millis();
 
 
-    // Initialize first reading
+    // Initialize the first raw reading.
+    // Do not accept it immediately.
+
     if (!initialized) {
 
         lastRawState = rawDetection;
-        stableState = rawDetection;
+
+        stableState = false;
 
         lastChangeTime = currentTime;
 
@@ -53,7 +72,8 @@ bool isDetected() {
     }
 
 
-    // Detect output changes
+    // Detect raw signal changes.
+
     if (rawDetection != lastRawState) {
 
         lastRawState = rawDetection;
@@ -62,7 +82,9 @@ bool isDetected() {
     }
 
 
-    // Accept reading after stable period
+    // Accept the reading only after
+    // remaining stable for 50 ms.
+
     if (
         currentTime - lastChangeTime >=
         SmartCane::IR_DEBOUNCE_MS
