@@ -17,7 +17,7 @@ const byte ECHO_PIN = 6;
 // FC-51 Infrared Sensor
 const byte IR_PIN = A0;
 
-// Vibration Motor Module
+// Vibration Motor
 const byte MOTOR_PIN = 9;
 
 // Three-Position Switch
@@ -26,20 +26,19 @@ const byte OUTDOOR_SWITCH_PIN = 3;
 
 
 // ============================================================
-// 2. SYSTEM CONSTANTS
+// 2. SYSTEM CONFIGURATION
 // ============================================================
 
-// Ultrasonic Detection Range
+// Ultrasonic Detection
 const int MIN_DIST_CM = 30;
-
 const int INDOOR_MAX_CM = 120;
 const int OUTDOOR_MAX_CM = 200;
 
 // Ultrasonic Measurement
-const unsigned long ECHO_TIMEOUT = 30000UL;
+const unsigned long ECHO_TIMEOUT = 15000UL;
 const unsigned long ULTRASONIC_INTERVAL = 60UL;
 
-// FC-51 Debounce
+// IR Sensor
 const unsigned long IR_DEBOUNCE_MS = 50UL;
 
 // Serial Monitor
@@ -47,11 +46,8 @@ const unsigned long SERIAL_INTERVAL = 250UL;
 
 
 // ============================================================
-// 3. VIBRATION MOTOR CONFIGURATION
+// 3. VIBRATION CONFIGURATION
 // ============================================================
-
-// Assumption: HIGH = Motor ON
-// Change these values if the module is active LOW.
 
 const byte MOTOR_ON_LEVEL = HIGH;
 const byte MOTOR_OFF_LEVEL = LOW;
@@ -64,7 +60,8 @@ const byte MOTOR_OFF_LEVEL = LOW;
 enum SystemMode {
     MODE_OFF = 0,
     MODE_INDOOR = 1,
-    MODE_OUTDOOR = 2
+    MODE_OUTDOOR = 2,
+    MODE_INVALID = 3
 };
 
 
